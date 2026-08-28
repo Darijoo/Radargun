@@ -152,8 +152,12 @@ These were identified during a full schematic audit. All critical items are now 
 - Q1 (AO3401A) confirmed: Source → `5V_BOOST`, Drain → `HB100_VCC`. Gate pull-up R3 (10kΩ) connected.
 
 ## Current Task Status
-- Phase 1: Schematic Capture in KiCad is **COMPLETE**. All fixes applied, all footprints assigned.
-- **PCB Layout is IN PROGRESS** — netlist imported, footprints loaded, ready for placement and routing.
+- Phase 1: Schematic + PCB Layout — **COMPLETE** ✅
+- PCB **ordered from JLCPCB** — arriving in ~2 weeks
+- Case prototype modelled and being iterated
+- System design and architecture — **COMPLETE** ✅ (see `SYSTEM_DESIGN.md`)
+- Phase 2 (Firmware) — **NOT STARTED** 🔲
+- Phase 3 (Web Dashboard — Angular + Firebase) — **NOT STARTED** 🔲
 
 ## Outstanding Issues
 1. ~~Fix LED resistor values (R16, R17)~~ ✅ Done
