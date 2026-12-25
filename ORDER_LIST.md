@@ -12,7 +12,7 @@ Here is your comprehensive order list for all components required to build the R
 | **1** | **HB100 Sensor** | 10.525 GHz Microwave Doppler Radar | Pre-made module. Common on Amazon/AliExpress. | https://nl.aliexpress.com/item/1005006236185737.html?
 | **1** | **TM1637 Display** | 4-digit 7-segment display module | Get the version with a 4-pin male header (VCC, GND, DIO, CLK). |  https://nl.aliexpress.com/item/1005009533582442.html?
 | **1** | **TP4056 Module** | USB-C Li-Po Charger + Protection | Standard blue/black pre-made module with USB-C and 6 pads (IN+, IN-, B+, B-, OUT+, OUT-). | https://nl.aliexpress.com/item/1005012104722935.html?
-| **1** | **Li-Po Battery** | 3.7V single-cell Lithium Polymer | Choose a capacity that fits your enclosure (e.g., 500mAh to 1200mAh). Must have a JST-PH 2.0mm connector. | https://nl.aliexpress.com/item/1005012334689616.html?
+| **1** | **Li-Po Battery** | 3.7V single-cell Lithium Polymer | At least 1000mAh, because the TP4056 module charges at 1A. Check that it fits your enclosure. Must have a JST-PH 2.0mm connector. | https://nl.aliexpress.com/item/1005012334689616.html?
 
 ---
 
@@ -50,11 +50,13 @@ Here is your comprehensive order list for all components required to build the R
 ### Resistors (0805, 1% tolerance recommended)
 | Qty | Value | Ref | Purpose |
 |:---:|---|---|---|
-| **1** | **73.2 kΩ** | R1 | MT3608 Feedback divider top | https://nl.aliexpress.com/item/1005008715919041.html
+| **1** | **75 kΩ** (73.2 kΩ on v1) | R1 | MT3608 Feedback divider top | https://nl.aliexpress.com/item/1005008715919041.html
 | **6** | **10 kΩ** | R2, R3, R6, R7, R10, R12 | Pull-ups, Op-Amp inputs, MT3608 Feedback | https://nl.aliexpress.com/item/1005008715919041.html
 | **2** | **5.1 kΩ** (v2) | R20, R21 | USB-C CC1/CC2 pull-downs |
 | **2** | **22 Ω** (v2) | R22, R23 | USB D-/D+ series resistors |
-| **7** | **100 kΩ** | R4, R5, R8, R9, R14, R15, R24 | Voltage dividers (Battery, V_REF, ADC Bias), HB100_EN pull-down (R24, v2) | https://nl.aliexpress.com/item/1005008715919041.html
+| **1** | **200 kΩ** | R8 | V_REF divider top (was 100 kΩ, also use this on v1) |
+| **1** | **4.7 Ω** (v2) | R25 | Supply filter for radar and op-amp |
+| **6** | **100 kΩ** | R4, R5, R9, R14, R15, R24 | Voltage dividers (Battery, V_REF, ADC Bias), HB100_EN pull-down (R24, v2) | https://nl.aliexpress.com/item/1005008715919041.html
 | **2** | **1 MΩ** | R11, R13 | Op-Amp feedback gain | https://nl.aliexpress.com/item/1005008715919041.html
 | **1** | **470 Ω** | R16 | Power LED current limiter | https://nl.aliexpress.com/item/1005008715919041.html
 | **1** | **220 Ω** | R17 | Status LED current limiter | https://nl.aliexpress.com/item/1005008715919041.html
@@ -65,14 +67,15 @@ Here is your comprehensive order list for all components required to build the R
 |:---:|---|---|---|
 | **2** | **22 µF** (v2) | C14, C15 | 10V or higher, X5R/X7R. MT3608 input (C14) and output (C15). |
 | **4** | **10 µF** | C3, C6, C11, C12 | 16V rating or higher. (Decoupling and AC coupling) | https://nl.aliexpress.com/item/1005007476892288.html?
-| **5** | **1 µF** | C1, C2, C5, C7, C9 | 16V rating or higher. (LDO decoupling, EN delay, AC coupling) | https://nl.aliexpress.com/item/1005007476892288.html?
-| **3** | **0.1 µF (100nF)**| C4, C13, etc. | 16V rating or higher. (High-frequency decoupling) | https://nl.aliexpress.com/item/1005007476892288.html?
+| **1** | **100 µF polymer tantalum** (v2) | C16 | 6.3V, case B (3528), KEMET T520B107M006ATE040 or similar. Do not use a standard (MnO2) tantalum at this voltage. Mind the polarity: the + side is marked on the board. | https://lcsc.com/product-detail/tantalum-capacitors_kemet-t520b107m006ate040_C116740.html
+| **3** | **1 µF** | C1, C2, C5 | 16V rating or higher. (LDO decoupling, EN delay) | https://nl.aliexpress.com/item/1005007476892288.html?
+| **5** | **0.1 µF (100nF)**| C4, C7, C9, C13, C17 | 16V rating or higher. (High-frequency decoupling; C7 and C9 are the radar input high-pass, also use this on v1) | https://nl.aliexpress.com/item/1005007476892288.html?
 | **2** | **47 pF** | C8, C10 | 50V rating. C0G/NP0 dielectric preferred for Op-Amp filter. | https://nl.aliexpress.com/item/1005007476892288.html?
 
 ### Inductors
 | Qty | Component | Ref | Package | Details |
 |:---:|---|---|---|---|
-| **1** | **22 µH** | L1 | SMD (e.g., 1210 or 1212) | Power inductor. Saturation current (Isat) > 1.5A. Usually ~3.2x3.2mm or 4x4mm wire-wound SMD. | https://nl.aliexpress.com/item/1005003018050902.html
+| **1** | **22 µH** | L1 | SMD 1210 (3.2x2.5mm) | Wire-wound power inductor. Pick the highest saturation current you can find in this size. A 4x4mm part does not fit the footprint. | https://nl.aliexpress.com/item/1005003018050902.html
 
 ---
 
