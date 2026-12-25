@@ -57,13 +57,13 @@ Use this file to track the changes you need to make in KiCad before PCB layout.
   - `BAT+`
   - `HB100_ADC`
 - **How**: Place symbol `Connector:TestPoint` from KiCad library, wire to each net. Use a small SMD pad footprint like `TestPoint:TestPoint_Pad_1.0x1.0mm`.
-- [ ] Done (or skipped)
+- [x] Done in v2 (see PCB_V2.md)
 
 ### 7. Run ERC (Electrical Rules Check)
 - **When**: After all the above changes are made.
 - **How**: In KiCad Schematic Editor → Inspect → Electrical Rules Checker → Run ERC.
 - **Expected**: Should pass with 0 errors. Warnings about unconnected pins are OK if they have no-connect flags.
-- [ ] ERC passed clean
+- [x] ERC passed clean (v2, KiCad 9, library warnings only)
 
 ---
 

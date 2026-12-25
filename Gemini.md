@@ -15,12 +15,12 @@
   - 1x Status LED (Blue) + Current-limiting Resistor (see Known Issues)
 - **Sensor**: HB100 Microwave Doppler Sensor (10.525 GHz)
   - 1x 10µF, 1x 0.1µF Ceramic Capacitors (Noise Decoupling at VCC)
-- **Analog Front-End**: LM358 Op-Amp (2-stage active band-pass filter, ~10000x gain, 2.5V virtual ground)
-  - 3x 100kΩ Resistors (Virtual ground and ADC bias)
+- **Analog Front-End**: LM358 Op-Amp (2-stage active band-pass filter, ~10000x gain, ~1.7V virtual ground)
+  - 3x 100kΩ + 1x 200kΩ Resistors (Virtual ground and ADC bias)
   - 2x 10kΩ Resistors (Input stage)
   - 2x 1MΩ Resistors (Feedback gain)
   - 2x 47pF Capacitors (Low-pass filter)
-  - 2x 1µF Capacitors (AC coupling / High-pass)
+  - 2x 0.1µF Capacitors (AC coupling / High-pass)
   - 2x 10µF Capacitors (Virtual ground decoupling & ADC AC coupling)
 - **Power Management**:
   - 3.7V Li-Po Battery
@@ -28,7 +28,7 @@
   - 1x SPDT Slide Switch (Main Power - `SW_Power`)
   - MT3608 Boost Converter (Bare IC)
     - 1x 22µH Inductor, 1x SS34 Schottky Diode
-    - Feedback Resistors: R1 = 73.2kΩ (top), R2 = 10kΩ (bottom) → 5V output
+    - Feedback Resistors: R1 = 75kΩ (top), R2 = 10kΩ (bottom) → 5.1V output
     - 2x 22µF Capacitors (C14 input, C15 output) — missing on PCB v1, added in v2
   - AP2112K-3.3 Ultra-Low Dropout Regulator (3.3V for ESP32)
     - 2x 1µF Capacitors (Input and Output Decoupling)
@@ -54,14 +54,14 @@
 | D1 | SS34 (Schottky) | — | ✅ D_SMA |
 | D2 | Power LED (Red) | — | ✅ LED_SMD:LED_0805_2012Metric (HandSolder) |
 | D3 | Status LED (Blue) | — | ✅ LED_SMD:LED_0805_2012Metric (HandSolder) |
-| R1 | MT3608 FB top | 73.2kΩ | ✅ 0805 |
+| R1 | MT3608 FB top | 75kΩ (v1: 73.2kΩ) | ✅ 0805 |
 | R2 | MT3608 FB bottom | 10kΩ | ✅ 0805 |
 | R3 | AO3401 gate pull-up | 10kΩ | ✅ 0805 |
 | R4 | BAT sense top | 100kΩ | ✅ 0805 |
 | R5 | BAT sense bottom | 100kΩ | ✅ 0805 |
 | R6 | EN pull-up | 10kΩ | ✅ 0805 |
 | R7 | BOOT pull-up | 10kΩ | ✅ 0805 |
-| R8 | V_REF divider top | 100kΩ | ✅ 0805 |
+| R8 | V_REF divider top | 200kΩ | ✅ 0805 |
 | R9 | V_REF divider bottom | 100kΩ | ✅ 0805 |
 | R10 | AFE Stage 1 input | 10kΩ | ✅ 0805 |
 | R11 | AFE Stage 1 feedback | 1MΩ | ✅ 0805 |
@@ -77,9 +77,9 @@
 | C4 | ESP32 decouple (HF) | 0.1µF | ✅ 0805 |
 | C5 | EN delay cap | 1µF | ✅ 0805 |
 | C6 | V_REF decouple | 10µF | ✅ 0805 |
-| C7 | AFE Stage 1 AC coupling | 1µF | ✅ 0805 |
+| C7 | AFE Stage 1 AC coupling | 0.1µF | ✅ 0805 |
 | C8 | AFE Stage 1 low-pass | 47pF | ✅ 0805 |
-| C9 | AFE Stage 2 AC coupling | 1µF | ✅ 0805 |
+| C9 | AFE Stage 2 AC coupling | 0.1µF | ✅ 0805 |
 | C10 | AFE Stage 2 low-pass | 47pF | ✅ 0805 |
 | C11 | ADC output AC coupling | 10µF | ✅ 0805 |
 | C12 | HB100 VCC decouple (bulk) | 10µF | ✅ 0805 |
@@ -89,6 +89,10 @@
 | R20, R21 | USB-C CC1/CC2 pull-down (v2) | 5.1kΩ | ✅ 0805 |
 | R22, R23 | USB D-/D+ series (v2) | 22Ω | ✅ 0805 |
 | R24 | HB100_EN pull-down (v2) | 100kΩ | ✅ 0805 |
+| R25 | Supply filter +5V → +5VA (v2) | 4.7Ω | ✅ 0805 |
+| C16 | Supply filter +5VA (v2) | 100µF polymer | ✅ 3528-21 (case B) |
+| C17 | LM358 decouple (v2) | 0.1µF | ✅ 0805 |
+| TP1–TP6 | Test points (v2) | 3V3, 5V, 5VA, BAT+, ADC, GND | ✅ 1.5mm pad |
 | J5 | USB-C receptacle (v2) | TYPE-C-31-M-12 | ✅ Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12 |
 | U5 | USB ESD protection (v2) | USBLC6-2SC6 | ✅ SOT-23-6 |
 | L1 | MT3608 inductor | 22µH | ✅ Inductor_SMD:L_1210_3225Metric (HandSolder) |
@@ -110,7 +114,8 @@
 - **Main Power Switch**: `SW_Power` Pin 2 (Common) to `BAT+` net. Pin 3 is No Connect.
 - **AP2112K-3.3**: `VIN` & `EN` to `BAT+`, `GND` to `GND`, `VOUT` to `3V3`.
 - **MT3608**: `VIN` & `EN` to `BAT+`, `GND` to `GND`, Output tuned to `5V_BOOST`.
-  - Feedback divider: `5V_BOOST` → R1 (73.2kΩ) → FB pin → R2 (10kΩ) → GND. Gives VOUT = 0.6V × (1 + 73.2k/10k) ≈ 5.0V.
+  - Feedback divider: `5V_BOOST` → R1 (75kΩ) → FB pin → R2 (10kΩ) → GND. Gives VOUT = 0.6V × (1 + 75k/10k) = 5.1V.
+  - v2: `5V_BOOST` → R25 (4.7Ω) → `+5VA`, with C16 (100µF). `+5VA` feeds Q1 (HB100), the LM358 and the V_REF divider.
 - **HB100 Switch**:
   - AO3401A (P-Ch): Source = `5V_BOOST`, Drain = `HB100_VCC`, Gate = Pull-up to `5V_BOOST` & 2N7002 Drain.
   - 2N7002 (N-Ch): Source = `GND`, Gate = ESP32 `HB100_EN` pin.
@@ -134,9 +139,9 @@
 
 ### Analog Front-End (LM358)
 - **Power**: Pin 8 (`VCC`) to `5V_BOOST`, Pin 4 (`GND`) to `GND`.
-- **Virtual Ground (V_REF)**: 2x 100kΩ voltage divider from `5V_BOOST` to `GND`, 10µF to `GND`.
-- **Stage 1**: HB100 `IF` -> 1µF -> 10kΩ -> Pin 2. `V_REF` to Pin 3. 1MΩ and 47pF from Pin 1 to Pin 2.
-- **Stage 2**: Pin 1 -> 1µF -> 10kΩ -> Pin 6. `V_REF` to Pin 5. 1MΩ and 47pF from Pin 7 to Pin 6.
+- **Virtual Ground (V_REF)**: 200kΩ (R8) / 100kΩ (R9) voltage divider from `+5VA` (v1: `5V_BOOST`) to `GND`, 10µF to `GND`. Gives ~1.7V, so the output cannot pull the ADC pin below 0V.
+- **Stage 1**: HB100 `IF` -> 0.1µF -> 10kΩ -> Pin 2. `V_REF` to Pin 3. 1MΩ and 47pF from Pin 1 to Pin 2.
+- **Stage 2**: Pin 1 -> 0.1µF -> 10kΩ -> Pin 6. `V_REF` to Pin 5. 1MΩ and 47pF from Pin 7 to Pin 6.
 - **ADC Output**: Pin 7 -> 10µF -> `HB100_ADC` net. 100kΩ from `HB100_ADC` to `3V3`, 100kΩ to `GND`.
 
 ### User Interface Block
