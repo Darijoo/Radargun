@@ -29,7 +29,7 @@
   - MT3608 Boost Converter (Bare IC)
     - 1x 22µH Inductor, 1x SS34 Schottky Diode
     - Feedback Resistors: R1 = 73.2kΩ (top), R2 = 10kΩ (bottom) → 5V output
-    - 2x 10µF Capacitors (Input & Output)
+    - 2x 22µF Capacitors (C14 input, C15 output) — missing on PCB v1, added in v2
   - AP2112K-3.3 Ultra-Low Dropout Regulator (3.3V for ESP32)
     - 2x 1µF Capacitors (Input and Output Decoupling)
   - AO3401A P-Channel MOSFET (High-side switching to power down HB100)
@@ -38,6 +38,7 @@
   - 1x Power LED (Red) + Current-limiting Resistor (see Known Issues)
 - **User Interface**: TM1637 4-digit 7-segment LED display, tactile action button
   - 1x SPDT Slide Switch (Mode Selection - `SW_Mode`)
+- **USB-C (v2)**: 1x TYPE-C-31-M-12 receptacle (J5), 1x USBLC6-2SC6 (U5), 2x 5.1kΩ (R20, R21), 2x 22Ω (R22, R23)
 - **Miscellaneous**: 
   - 4x M3 Mounting Holes
 
@@ -83,11 +84,18 @@
 | C11 | ADC output AC coupling | 10µF | ✅ 0805 |
 | C12 | HB100 VCC decouple (bulk) | 10µF | ✅ 0805 |
 | C13 | HB100 VCC decouple (HF) | 0.1µF | ✅ 0805 |
+| C14 | MT3608 input (v2) | 22µF | ✅ 0805 |
+| C15 | MT3608 output (v2) | 22µF | ✅ 0805 |
+| R20, R21 | USB-C CC1/CC2 pull-down (v2) | 5.1kΩ | ✅ 0805 |
+| R22, R23 | USB D-/D+ series (v2) | 22Ω | ✅ 0805 |
+| R24 | HB100_EN pull-down (v2) | 100kΩ | ✅ 0805 |
+| J5 | USB-C receptacle (v2) | TYPE-C-31-M-12 | ✅ Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12 |
+| U5 | USB ESD protection (v2) | USBLC6-2SC6 | ✅ SOT-23-6 |
 | L1 | MT3608 inductor | 22µH | ✅ Inductor_SMD:L_1210_3225Metric (HandSolder) |
 | BT1 | Li-Po Battery | 3.7V | ✅ Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical |
 | SW1 | RESET button | — | ✅ Button_Switch_THT:SW_PUSH_6mm |
 | SW2 | BOOT button | — | ✅ Button_Switch_THT:SW_PUSH_6mm |
-| SW3 | ACTION button | — | ✅ Button_Switch_THT:SW_PUSH_6mm |
+| SW3 | ACTION button | — | ✅ Button_Switch_THT:SW_PUSH-12mm |
 | SW4 | Main Power Switch (SPDT) | — | ✅ Button_Switch_THT:SW_Slide_SPDT_SS12D00 |
 | SW5 | Mode Select Switch (SPDT) | — | ✅ Button_Switch_THT:SW_Slide_SPDT_SS12D00 |
 | J1 | UART Programming header | 4-pin | ✅ Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical |
@@ -113,6 +121,7 @@
 - **Reset (EN)**: `EN` pin pulled up to `3V3` via 10kΩ, 1µF to `GND`, Reset Button to `GND`.
 - **Boot (GPIO0)**: `IO0` pin pulled up to `3V3` via 10kΩ, Boot Button to `GND`.
 - **Programming (UART)**: 4-pin header (`GND`, `3V3`, `TX_PROG` to `IO43` / `TXD0`, `RX_PROG` to `IO44` / `RXD0`).
+- **USB (v2)**: `USB_D-` = `IO19`, `USB_D+` = `IO20`, each through 22Ω and the USBLC6-2SC6 to J5. `VBUS` goes to TP4056 `IN+` (J3 pin 1), `IN-` (J3 pin 2) to `GND`.
 - **Peripherals**:
   - `STATUS_LED`: `IO46` -> Resistor (R17) -> Blue LED -> `GND`
   - `MODE_SEL`: `IO10` (Mode selection switch input, uses internal pull-up)
@@ -153,7 +162,8 @@ These were identified during a full schematic audit. All critical items are now 
 
 ## Current Task Status
 - Phase 1: Schematic + PCB Layout — **COMPLETE** ✅
-- PCB **ordered from JLCPCB** — arriving in ~2 weeks
+- PCB v1 **ordered from JLCPCB** (`Radargun_Gerbers.zip`)
+- PCB v2 designed, not ordered (`Radargun_Gerbers_V2.zip`) — see `PCB_V2.md`
 - Case prototype modelled and being iterated
 - System design and architecture — **COMPLETE** ✅ (see `SYSTEM_DESIGN.md`)
 - Phase 2 (Firmware) — **NOT STARTED** 🔲
